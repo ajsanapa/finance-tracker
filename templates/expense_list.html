@@ -1,0 +1,153 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <h2 class="mb-4">
+
+        Expense List
+
+    </h2>
+
+    <form method="GET"
+          class="row mb-4">
+
+        <div class="col-md-4">
+
+            <input type="text"
+                   name="q"
+                   class="form-control"
+                   placeholder="Search category">
+
+        </div>
+
+        <div class="col-md-4">
+
+            <select name="category"
+                    class="form-control">
+
+                <option value="">
+                    All Categories
+                </option>
+
+                <option value="Food">
+                    Food
+                </option>
+
+                <option value="Travel">
+                    Travel
+                </option>
+
+                <option value="Shopping">
+                    Shopping
+                </option>
+
+                <option value="Bills">
+                    Bills
+                </option>
+
+            </select>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <button type="submit"
+                    class="btn btn-primary">
+
+                Search
+
+            </button>
+
+        </div>
+
+    </form>
+
+    <form method="GET"
+      class="row mb-4">
+
+    <div class="col-md-4">
+
+        <input type="text"
+               name="q"
+               class="form-control"
+               placeholder="Search expenses">
+
+    </div>
+
+    <div class="col-md-4">
+
+        <select name="category"
+                class="form-control">
+
+            <option value="">
+                All Categories
+            </option>
+
+            <option value="Food">
+                Food
+            </option>
+
+            <option value="Travel">
+                Travel
+            </option>
+
+            <option value="Shopping">
+                Shopping
+            </option>
+
+            <option value="Bills">
+                Bills
+            </option>
+
+            <option value="Entertainment">
+                Entertainment
+            </option>
+
+        </select>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <button type="submit"
+                class="btn btn-primary">
+
+            Search
+
+        </button>
+
+    </div>
+
+</form>
+
+    <table class="table table-bordered">
+
+        <tr>
+
+            <th>Category</th>
+            <th>Amount</th>
+            <th>Date</th>
+
+        </tr>
+
+        {% for expense in expenses %}
+
+        <tr>
+
+            <td>{{ expense.category }}</td>
+
+            <td>₹ {{ expense.amount }}</td>
+
+            <td>{{ expense.date }}</td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</div>
+
+{% endblock %}

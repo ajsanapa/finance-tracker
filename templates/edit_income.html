@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Edit Income</h1>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    <input type="text"
+           name="source"
+           value="{{ income.source }}"
+           class="form-control mb-3">
+
+    <input type="number"
+           name="amount"
+           value="{{ income.amount }}"
+           class="form-control mb-3">
+
+    <button class="btn btn-primary">
+        Update Income
+    </button>
+
+</form>
+
+{% endblock %}

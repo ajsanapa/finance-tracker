@@ -1,0 +1,611 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row mb-4">
+
+    <div class="col-md-4">
+
+        <div class="card income-card text-black p-4">
+
+            <h4>
+                💰 Total Income
+            </h4>
+
+            <h2 id="incomeCounter">
+                ₹ 0
+            </h2>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card expense-card text-black p-4">
+
+            <h4>
+                💸 Total Expense
+            </h4>
+
+            <h2 id="expenseCounter">
+                ₹ 0
+            </h2>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card balance-card text-black p-4">
+
+            <h4>
+                🏦 Balance
+            </h4>
+
+            <h2 id="balanceCounter">
+                ₹ 0
+            </h2>
+
+        </div>
+
+    </div>
+
+</div>
+
+<h1 class="mb-4">Dashboard</h1>
+
+<div class="row mb-5">
+
+    <div class="col-md-4">
+
+        <div class="card p-4 shadow">
+
+            <h4>Total Income</h4>
+
+            <h2>₹ {{ total_income }}</h2>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card p-4 shadow">
+
+            <h4>Total Expense</h4>
+
+            <h2>₹ {{ total_expense }}</h2>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card p-4 shadow">
+
+            <h4>Balance</h4>
+
+            <h2>₹ {{ balance }}</h2>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="alert alert-warning mt-4">
+
+    <h5>AI Financial Insight</h5>
+
+    <p>{{ ai_message }}</p>
+
+</div>
+
+{% if goal %}
+
+<div class="card mt-4 p-4">
+
+    <h4>Savings Goal</h4>
+
+    <p>
+        Goal: ₹ {{ goal.target_amount }}
+    </p>
+
+    <p>
+        Remaining: ₹ {{ remaining_goal }}
+    </p>
+
+</div>
+
+<div class="card mt-4 p-4">
+
+    <h4>AI Expense Forecast</h4>
+
+    <h2>
+        ₹ {{ predicted_expense }}
+    </h2>
+
+    <p>
+        Predicted next month expense
+    </p>
+
+</div>
+
+{% endif %}
+
+{% if budget %}
+
+<div class="alert alert-info mt-4">
+
+    <h5>
+        Monthly Budget: ₹ {{ budget.amount }}
+    </h5>
+
+    <h6>
+        {{ warning }}
+    </h6>
+
+</div>
+
+{% endif %}
+
+<div class="card p-4 mb-5">
+
+    <h3 class="mb-4">
+        Expense Categories
+    </h3>
+
+    <canvas id="categoryChart"></canvas>
+
+</div>
+
+<div class="card p-4 mb-5">
+
+    <h3 class="mb-4">
+        Monthly Financial Overview
+    </h3>
+
+    <div style="height:400px;">
+   <div class="chart-container">
+    <canvas id="monthlyChart"></canvas>
+</div>
+</div>
+
+</div>
+
+<a href="/budget/add/"
+   class="btn btn-dark mb-4">
+
+   Set Budget
+
+</a>
+
+<a href="/download-report/"
+   class="btn btn-success mb-4">
+
+   Download PDF Report
+
+</a>
+
+<a href="/export-excel/"
+   class="btn btn-primary mb-4">
+
+   Export Excel Report
+
+</a>
+
+<a href="/chatbot/"
+   class="btn btn-dark mb-4">
+
+   Open AI Chatbot
+
+</a>
+
+<a href="/profile/"
+   class="btn btn-secondary mb-4">
+
+   My Profile
+
+</a>
+
+<div class="card p-4 mb-5">
+
+    <h3 class="mb-4">
+        Financial Analytics
+    </h3>
+
+    <canvas id="financeChart"></canvas>
+
+<div class="card finance-card p-4 mb-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+
+        <h3 class="finance-title">
+            📊 Financial Analytics
+        </h3>
+
+        <span class="badge bg-primary p-2">
+            Overview
+        </span>
+
+    </div>
+
+    <div class="chart-container">
+
+        <canvas id="financeChart"></canvas>
+
+    </div>
+
+</div>
+
+</div>
+
+<div class="card mt-4 p-4">
+
+    <h4>
+        Expense Category Analytics
+    </h4>
+
+    <div class="chart-container">
+    <canvas id="expenseChart"></canvas>
+</div>
+
+</div>
+
+<div class="row">
+
+    <div class="col-md-6">
+
+        <div class="card p-4 shadow">
+
+            <h3>Income Records</h3>
+
+            <table class="table">
+
+                <tr>
+                    <th>Source</th>
+                    <th>Amount</th>
+                </tr>
+
+                {% for income in incomes %}
+
+                <tr>
+
+                    <td>{{ income.source }}</td>
+
+                    <td>₹ {{ income.amount }}</td>
+
+                    <td>
+
+                        <a href="/income/delete/{{ income.id }}/"
+                           class="btn btn-danger btn-sm">
+
+                           Delete
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-6">
+
+        <div class="card p-4 shadow">
+
+            <h3>Expense Records</h3>
+
+            <table class="table">
+
+                <tr>
+                    <th>Category</th>
+                    <th>Amount</th>
+                </tr>
+
+                {% for expense in expenses %}
+
+                <tr>
+
+                    <td>{{ expense.category }}</td>
+
+                    <td>₹ {{ expense.amount }}</td>
+
+                    <td>
+
+                        <a href="/expense/edit/{{ expense.id }}/"
+                           class="btn btn-warning btn-sm">
+
+                           Edit
+
+                        </a>
+
+                        <a href="/expense/delete/{{ expense.id }}/"
+                           class="btn btn-danger btn-sm">
+
+                           Delete
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+const categoryCtx = document.getElementById('categoryChart');
+
+new Chart(categoryCtx, {
+
+    type: 'doughnut',
+
+    data: {
+
+        labels: [
+            'Food',
+            'Travel',
+            'Shopping',
+            'Bills',
+            'Entertainment'
+        ],
+
+        datasets: [{
+
+            data: [
+                {{ food_total|default:0 }},
+                {{ travel_total|default:0 }},
+                {{ shopping_total|default:0 }},
+                {{ bills_total|default:0 }},
+                {{ entertainment_total|default:0 }}
+            ],
+
+            backgroundColor: [
+
+                '#ff6384',
+                '#36a2eb',
+                '#ffce56',
+                '#4bc0c0',
+                '#9966ff'
+            ]
+        }]
+    }
+});
+
+
+
+const monthlyCtx = document.getElementById('monthlyChart');
+
+new Chart(monthlyCtx, {
+
+    type: 'bar',
+
+    data: {
+
+        labels: [
+
+            'Jan',
+            'Feb',
+            'Mar',
+            'Apr',
+            'May',
+            'Jun',
+            'Jul',
+            'Aug',
+            'Sep',
+            'Oct',
+            'Nov',
+            'Dec'
+        ],
+
+        datasets: [
+
+            {
+
+                label: 'Income',
+
+                data: [
+
+                    1000,
+                    2000,
+                    1500,
+                    3000,
+                    2500,
+                    4000,
+                    3500,
+                    4500,
+                    3000,
+                    5000,
+                    5500,
+                    6000
+                ],
+
+                backgroundColor: 'green'
+            },
+
+            {
+
+                label: 'Expense',
+
+                data: [
+
+                    500,
+                    1000,
+                    1200,
+                    1800,
+                    2000,
+                    2500,
+                    2200,
+                    3000,
+                    2800,
+                    3200,
+                    3500,
+                    4000
+                ],
+
+                backgroundColor: 'red'
+            }
+
+        ]
+    },
+
+    options: {
+
+    responsive: true,
+
+    maintainAspectRatio: false,
+
+    plugins: {
+
+        legend: {
+
+            labels: {
+
+                font: {
+
+                    size: 16
+                }
+            }
+        }
+    },
+
+    scales: {
+
+        y: {
+
+            beginAtZero: true,
+
+            ticks: {
+
+                font: {
+
+                    size: 14
+                }
+            }
+        },
+
+        x: {
+
+            ticks: {
+
+                font: {
+
+                    size: 14
+                }
+            }
+        }
+    }
+}
+});
+
+
+
+const financeCtx = document.getElementById('financeChart');
+
+new Chart(financeCtx, {
+
+    type: 'pie',
+
+    data: {
+
+        labels: ['Income', 'Expense'],
+
+        datasets: [{
+
+            data: [
+
+                {{ total_income|default:0 }},
+                {{ total_expense|default:0 }}
+            ],
+
+            backgroundColor: [
+
+                '#00c853',
+                '#ff5252'
+            ]
+        }]
+    }
+});
+
+</script>
+
+
+<script>
+
+const expenseCtx = document.getElementById('expenseChart');
+
+new Chart(expenseCtx, {
+
+    type: 'pie',
+
+    data: {
+
+        labels: [
+
+            'Food',
+            'Travel',
+            'Shopping',
+            'Bills',
+            'Entertainment'
+        ],
+
+        datasets: [{
+
+            data: [
+
+                {{ food_total|default:0 }},
+                {{ travel_total|default:0 }},
+                {{ shopping_total|default:0 }},
+                {{ bills_total|default:0 }},
+                {{ entertainment_total|default:0 }}
+            ],
+
+            backgroundColor: [
+
+                '#ff6384',
+                '#36a2eb',
+                '#ffce56',
+                '#4bc0c0',
+                '#9966ff'
+            ],
+
+            borderWidth: 2
+        }]
+    },
+
+    options: {
+
+        responsive: true,
+
+        plugins: {
+
+            legend: {
+
+                position: 'bottom'
+            }
+        }
+    }
+});
+
+</script>
+{% endblock %}

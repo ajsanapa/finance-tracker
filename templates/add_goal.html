@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <h2>
+
+        Add Savings Goal
+
+    </h2>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <input type="text"
+               name="goal_name"
+               class="form-control mb-3"
+               placeholder="Goal Name">
+
+        <input type="number"
+               name="target_amount"
+               class="form-control mb-3"
+               placeholder="Target Amount">
+
+        <button type="submit"
+                class="btn btn-primary">
+
+            Save Goal
+
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="card p-4 shadow">
+
+        <h2 class="mb-4">
+            Add Income
+        </h2>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <input type="text"
+                   name="source"
+                   placeholder="Income Source"
+                   class="form-control mb-3"
+                   required>
+
+            <input type="number"
+                   name="amount"
+                   placeholder="Amount"
+                   class="form-control mb-3"
+                   required>
+
+            <input type="date"
+                   name="date"
+                   class="form-control mb-3"
+                   required>
+
+            <button type="submit"
+                    class="btn btn-success">
+                Save Income
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}
